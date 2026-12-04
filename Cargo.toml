@@ -3,7 +3,7 @@ name = "xmip-core-identify-transport"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-identify-transport"
+repository = "https://github.com/xmip-io/xmip-core-identify-transport"
 description = "Identify by transport: one named property the carrier promoted, an MQTT client id or an AMQP container id; a transport-layer claim, passed. A xmip-core-identify technology."
 publish.workspace = true
 
