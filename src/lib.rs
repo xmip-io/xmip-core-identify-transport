@@ -9,7 +9,7 @@
 //! an SSH session was opened as, the client end of a named pipe. The carrier
 //! that speaks the protocol promotes that name onto the arrival in its own
 //! vocabulary, and this identifier is built naming one such property. What it
-//! finds there it presents under [`xcore::mechanism::transport`], passed and
+//! finds there it presents under [`mechanism`], passed and
 //! with nothing behind it: the peer said so, and no more is known.
 //!
 //! A carrier with no vocabulary of its own for the name promotes it as
@@ -29,6 +29,21 @@
 
 use identify::{IdentifyError, Presented, StreamArrival, TransportIdentifier};
 use xcore::{Arriving, Mechanism};
+
+/// The mechanism this module implements, declared here.
+///
+/// One named property the carrier promoted: an AMQP container id, an MQTT
+/// client id, a Kafka client id.
+#[must_use]
+pub fn mechanism() -> Mechanism {
+    Mechanism::declare(
+        env!("CARGO_PKG_NAME"),
+        "transport",
+        xcore::IdentityClass::SharedSecret,
+        xcore::Layer::Transport,
+        xcore::Assurance::Identifies,
+    )
+}
 
 /// The property a carrier promotes the peer's name under where its protocol
 /// has no better word.
@@ -81,7 +96,7 @@ impl Default for TransportProperty {
 
 impl TransportIdentifier for TransportProperty {
     fn mechanism(&self) -> Mechanism {
-        xcore::mechanism::transport()
+        crate::mechanism()
     }
 
     fn identify(&self, arrival: &StreamArrival<'_>) -> Result<Option<Presented>, IdentifyError> {
