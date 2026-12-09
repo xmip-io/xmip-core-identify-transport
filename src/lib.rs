@@ -96,7 +96,7 @@ impl Default for TransportProperty {
 
 impl TransportIdentifier for TransportProperty {
     fn mechanism(&self) -> Mechanism {
-        crate::mechanism()
+        mechanism()
     }
 
     fn identify(&self, arrival: &StreamArrival<'_>) -> Result<Option<Presented>, IdentifyError> {
