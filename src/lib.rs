@@ -96,7 +96,7 @@ impl Default for TransportProperty {
 
 impl TransportIdentifier for TransportProperty {
     fn mechanism(&self) -> Mechanism {
-        crate::mechanism()
+        mechanism()
     }
 
     fn identify(&self, arrival: &StreamArrival<'_>) -> Result<Option<Presented>, IdentifyError> {
@@ -144,10 +144,10 @@ mod tests {
         let arrival = StreamArrival::new(Arriving::Pushed, "mqtt://xmip/press", &facts);
 
         let claim = TransportProperty::named("mqtt.client-id")
-            .expect("a name")
+            .expect("the property should have a name")
             .identify(&arrival)
-            .expect("read")
-            .expect("a claim");
+            .expect("the arrival should be read")
+            .expect("the arrival should carry a claim");
 
         assert_eq!(claim.mechanism.name(), "transport");
         assert_eq!(claim.value, "press-line-4");
@@ -166,8 +166,8 @@ mod tests {
 
         let claim = TransportProperty::default()
             .identify(&arrival)
-            .expect("read")
-            .expect("a claim");
+            .expect("the arrival should be read")
+            .expect("the arrival should carry a claim");
 
         assert_eq!(claim.value, "container-7");
     }
@@ -180,7 +180,7 @@ mod tests {
         assert!(
             TransportProperty::default()
                 .identify(&arrival)
-                .expect("read")
+                .expect("the arrival should be read")
                 .is_none()
         );
     }
@@ -192,7 +192,7 @@ mod tests {
 
         let failure = TransportProperty::default()
             .identify(&arrival)
-            .expect_err("empty");
+            .expect_err("a property left empty should be refused");
 
         assert_eq!(
             failure.to_string(),
@@ -202,7 +202,8 @@ mod tests {
 
     #[test]
     fn an_identifier_naming_no_property_is_refused_when_it_is_built() {
-        let failure = TransportProperty::named(" ").expect_err("no name");
+        let failure = TransportProperty::named(" ")
+            .expect_err("an identifier naming no property should be refused");
 
         assert_eq!(
             failure.to_string(),
@@ -220,7 +221,7 @@ mod tests {
             assert!(
                 TransportProperty::default()
                     .identify(&arrival)
-                    .expect("read")
+                    .expect("the arrival should be read")
                     .is_none()
             );
         }
